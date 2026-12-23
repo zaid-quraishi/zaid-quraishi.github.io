@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaid Quraishi, full-stack engineer</title>
+<meta name="description" content="Full-stack engineer working in TypeScript, React, Node.js, Laravel and PostgreSQL. Looking for a full-time remote role.">
+<meta property="og:title" content="Zaid Quraishi, full-stack engineer">
+<meta property="og:description" content="I build business software and test the moments that break it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zaid-quraishi.github.io/">
+<meta property="og:image" content="https://zaid-quraishi.github.io/img/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231746e0'/><text x='16' y='23' font-family='Arial' font-weight='700' font-size='19' fill='white' text-anchor='middle'>Z</text></svg>">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<strong>Zaid Quraishi</strong>
+<a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/zaid-quraishi">GitHub</a><a href="https://www.linkedin.com/in/zaid-quraishi-6632a0284">LinkedIn</a>
+</div></header>
+<main id="main">
+<div class="wrap hero">
+<h1>I build business software and test the moments that break it.</h1>
+<p class="lead">I’m a full-stack engineer working in TypeScript, React, Node.js, Laravel and PostgreSQL. I take products from the database schema to production, and I’m looking for a full-time remote role on a product team.</p>
+<div class="cta"><a class="btn" href="mailto:z41d.706@gmail.com">Email me</a><a href="Zaid_Quraishi_Resume.pdf">Resume (PDF)</a></div>
+</div>
+
+<section id="work" aria-labelledby="clients-h"><div class="wrap">
+<h2 id="clients-h">Built for clients</h2>
+<article class="case solo">
+<div><h3 class="name">Ranawat Chess Classes</h3>
+<p>A chess academy in Bhilwara runs on this: its public website, parent portal, attendance, fees and live online classes. Students share a board with the coach, solve puzzles and talk over live audio.</p>
+<p class="stack">Node.js, PostgreSQL, LiveKit (WebRTC), Laravel admin</p>
+<div class="links"><a href="https://rcc.smartmade.site">Visit the site</a></div></div>
+<div class="hard"><h4>The hard part</h4><p>A whole class answering the same puzzle at once. Each student’s answer stays private, and a retry on a bad connection can’t count twice. It was tested with 30 answers arriving together, and with one coach speaking to 30 listeners.</p></div>
+</article>
+<div class="pair">
+<article><a href="https://scaledmodel.com"><img src="img/scaledmodel.webp" width="1306" height="770" alt="Scaled Model’s home page, with a red model car"></a>
+<h3 class="name">Scaled Model</h3><p>A store for collectors of model cars, with browsing by scale and maker, 360° product views, pre-orders and Razorpay checkout.</p><p class="stack">Laravel, Filament</p><div class="links"><a href="https://scaledmodel.com">Visit the store</a></div></article>
+<article><a href="https://brahmatejas.com"><img src="img/brahmatejas.webp" width="1366" height="710" loading="lazy" alt="Brahma Tejas’s home page, with block-printed bed linen"></a>
+<h3 class="name">Brahma Tejas</h3><p>A store for hand-block printed textiles, jewellery and gemstones, with product options, wishlists, reviews, returns and Razorpay checkout.</p><p class="stack">Laravel, Filament, PostgreSQL</p><div class="links"><a href="https://brahmatejas.com">Visit the store</a></div></article>
+</div>
+</div></section>
+
+<section aria-labelledby="race-h"><div class="wrap">
+<h2 id="race-h">A bug you only meet on a busy night</h2>
+<p class="intro">A waiter adds a dish at the same second the cashier takes payment. My own restaurant billing code allowed it until a review caught it. Try it with the fix off, then on.</p>
+<div class="race">
+<div class="bar"><button class="btn" id="play" type="button">Run it</button><label class="sw"><input type="checkbox" id="lock" role="switch">Lock the bill before changing it</label></div>
+<div class="lanes"><h3>Waiter’s phone</h3><h3>Cashier’s till</h3><ol class="steps" id="steps"></ol></div>
+<div class="out" id="out" role="status" aria-live="polite"></div>
+</div>
+<p class="note">This is a simulation. The real fix is a PostgreSQL row lock. Its test runs two processes against a real database, and it fails if the lock is removed.</p>
+</div></section>
+
+<section aria-labelledby="work-h"><div class="wrap">
+<h2 id="work-h">My own products</h2>
+<article class="case">
+<div><h3 class="name">Restaurant Billing</h3>
+<p>A till, kitchen screen, waiter app and online ordering for restaurants. The deployed product gives each restaurant its own database.</p>
+<p class="stack">Laravel, PostgreSQL 16, React, Livewire</p>
+<div class="hard"><h4>The hard part</h4><p>Two people changing one bill at once, without losing money or orders. Eight database locks protect it. Each was removed in turn to confirm that a test fails without it.</p></div>
+<div class="links"><a href="https://github.com/zaid-quraishi/restaurant-billing">Read the code</a><a href="https://billing.smartmade.site">Live site</a></div></div>
+<div class="shot"><img src="img/till.webp" width="1366" height="850" alt="The till: tables on the left, menu in the middle, and an open bill for table T1 on the right"></div>
+</article>
+<article class="case">
+<div><h3 class="name">Skein</h3>
+<p>A realtime messenger for web and Android, with groups, media, voice and video calls.</p>
+<p class="stack">React 19, TypeScript, Kotlin Multiplatform, Laravel, PostgreSQL, Redis, WebRTC</p>
+<div class="hard"><h4>The hard part</h4><p>Sending while offline. Every message gets its ID on the device, so a retry can’t create a duplicate. Edits and deletes travel in their own feed, so a device that was offline can catch up on what changed.</p></div>
+</div>
+<div class="shot"><img src="img/skein.webp" width="1200" height="800" loading="lazy" alt="Skein in the browser: a chat list beside an open conversation with read receipts"></div>
+</article>
+<article class="case">
+<div><h3 class="name">SalonOS</h3>
+<p>Online booking, point of sale, GST invoices, commissions and payouts for salons.</p>
+<p class="stack">Laravel, Livewire, Filament, PostgreSQL</p>
+<div class="hard"><h4>The hard part</h4><p>Double bookings. PostgreSQL itself refuses two overlapping appointments for the same stylist, so a bug in the app can’t create one. Money is stored in whole paise, and a correction adds a new entry instead of editing an old one.</p></div>
+<div class="links"><a href="https://salonos.smartmade.site/s/glow-and-go">Demo salon</a></div></div>
+<div class="shot"><img src="img/salonos.webp" width="1006" height="628" loading="lazy" alt="The booking page of a demo salon called Glow and Go"></div>
+</article>
+</div></section>
+
+<section aria-labelledby="more-h"><div class="wrap">
+<h2 id="more-h">Smaller pieces</h2>
+<div class="small">
+<div><h3><a href="https://github.com/zaid-quraishi/open-voice-agent">Open Voice Agent</a></h3><p>A voice assistant that runs in the browser with your own choice of language model, speech recognition and voice. Next.js and TypeScript, MIT licence.</p></div>
+<div><h3><a href="https://github.com/zaid-quraishi/reviewable-menu-import">Menu import from photos</a></h3><p>Turns a photo of a menu into a draft, and leaves anything unclear for a person to check. PHP and React.</p></div>
+</div></div></section>
+
+<section id="about" aria-labelledby="about-h"><div class="wrap two">
+<h2 id="about-h">About me</h2>
+<div><p>I’ve run my own software studio, Smartmade Infotech, since 2018. I work with clients directly: I design it, build it, deploy it and fix it when it breaks. I’d now like to do that with a team.</p>
+<p>I use Claude Code and Cursor every day, and most of my code is written with them. My part is deciding what gets built, reviewing it, and making sure the tests would catch it if it were wrong. This month I had three of my products reviewed for security, then fixed the serious problems, each with a test.</p>
+<p>I have a B.Sc. in Mathematics and live in Bhilwara, India (UTC+5:30). I can overlap with mornings in the US and most of the day in Europe.</p></div>
+</div></section>
+
+<section class="contact" aria-labelledby="c-h"><div class="wrap">
+<h2 id="c-h">Hiring for a product team?</h2>
+<a class="big" href="mailto:z41d.706@gmail.com">z41d.706@gmail.com</a>
+</div></section>
+</main>
+<footer><div class="wrap">Zaid Quraishi. The names and orders in these screenshots are demo data.</div></footer>
+<script src="race.js"></script>
+</body>
+</html>
